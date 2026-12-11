@@ -3,14 +3,31 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My Website</title>
+    <title>My Portfolio | Web Development</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .skill-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .skill-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.1) !important;
+      }
+      .skill-logo {
+        height: 110px;
+        object-fit: contain;
+      }
+    </style>
   </head>
-  <body>
+  <body class="d-flex flex-column min-vh-100">
 
-    <nav class="navbar navbar-expand-lg bg-primary navbar-dark">
-      <div class="container-fluid">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-primary navbar-dark sticky-top shadow-sm">
+      <div class="container">
         <a class="navbar-brand fw-bold" href="#">
           <i class="bi bi-laptop me-1"></i> My Website
         </a>
@@ -30,110 +47,173 @@
                 Skills
               </a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#skills">HTML</a></li>
-                <li><a class="dropdown-item" href="#skills">CSS</a></li>
+                <li><a class="dropdown-item" href="#skills">HTML5</a></li>
+                <li><a class="dropdown-item" href="#skills">CSS3</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#skills">Bootstrap</a></li>
+                <li><a class="dropdown-item" href="#skills">Bootstrap 5</a></li>
               </ul>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#contact">Contact</a>
             </li>
           </ul>
-          <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-            <button class="btn btn-light" type="submit">
-              <i class="bi bi-search"></i> Search
+          <form class="d-flex" role="search" onsubmit="return false;">
+            <input id="skillSearch" class="form-control me-2" type="search" placeholder="Filter skills..." aria-label="Filter skills">
+            <button class="btn btn-light" type="button" id="clearSearch">
+              <i class="bi bi-search"></i>
             </button>
           </form>
         </div>
       </div>
     </nav>
 
+    <!-- Hero / About Section -->
     <header id="about" class="bg-light text-center py-5 border-bottom">
-      <div class="container">
-        <h1 class="fw-bold text-primary">Welcome to My Portfolio</h1>
-        <p class="fs-5 text-secondary mt-3">
-          This is a responsive website created using HTML, Bootstrap 5, and Bootstrap Icons for Web Development Lab 08.
+      <div class="container py-3">
+        <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill">Web Development Lab 08</span>
+        <h1 class="display-5 fw-bold text-dark">Welcome to My Portfolio</h1>
+        <p class="fs-5 text-secondary col-lg-8 mx-auto mt-3">
+          A responsive website built using semantic HTML5, Bootstrap 5, and Bootstrap Icons.
         </p>
-        <a href="#skills" class="btn btn-primary mt-2">
+        <a href="#skills" class="btn btn-primary btn-lg mt-2 shadow-sm">
           <i class="bi bi-arrow-down-circle me-1"></i> View My Skills
         </a>
       </div>
     </header>
 
-    <div id="skills" class="container my-5">
-      <h2 class="text-center fw-bold mb-4">My Web Skills</h2>
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+      <section id="skills" class="container my-5">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">My Web Skills</h2>
+          <p class="text-muted">Core front-end technologies I use to build modern web interfaces</p>
+        </div>
 
-      <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card h-100">
-            <img src="images/html-1.webp" class="card-img-top w-50 mx-auto mt-3" alt="HTML Logo">
-            <div class="card-body text-center">
-              <h5 class="card-title fw-bold">HTML5</h5>
-              <p class="card-text text-muted">
-                HTML is used to create the basic structure and content of web pages using tags and elements.
-              </p>
-              <a href="#" class="btn btn-primary">
-                <i class="bi bi-code-slash me-1"></i> More Info
-              </a>
+        <div class="row g-4" id="skillsGrid">
+          <!-- HTML5 Card -->
+          <div class="col-12 col-md-6 col-lg-4 skill-item" data-skill="html html5 markup">
+            <div class="card h-100 border-0 shadow-sm skill-card">
+              <img src="images/html-1.webp" class="card-img-top skill-logo mx-auto mt-4 px-3" alt="HTML5 Logo">
+              <div class="card-body text-center d-flex flex-column">
+                <h5 class="card-title fw-bold">HTML5</h5>
+                <p class="card-text text-muted">
+                  Used to create the semantic structure and accessible content of web pages using modern tags and elements.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#htmlModal">
+                  <i class="bi bi-code-slash me-1"></i> More Info
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSS3 Card -->
+          <div class="col-12 col-md-6 col-lg-4 skill-item" data-skill="css css3 styling design">
+            <div class="card h-100 border-0 shadow-sm skill-card">
+              <img src="images/css3.webp" class="card-img-top skill-logo mx-auto mt-4 px-3" alt="CSS3 Logo">
+              <div class="card-body text-center d-flex flex-column">
+                <h5 class="card-title fw-bold">CSS3</h5>
+                <p class="card-text text-muted">
+                  Used to style web pages with custom colors, typography, Flexbox/Grid layouts, and smooth animations.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#cssModal">
+                  <i class="bi bi-palette me-1"></i> More Info
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bootstrap 5 Card -->
+          <div class="col-12 col-md-6 col-lg-4 skill-item" data-skill="bootstrap bootstrap5 framework responsive">
+            <div class="card h-100 border-0 shadow-sm skill-card">
+              <img src="images/bootstrap-4.webp" class="card-img-top skill-logo mx-auto mt-4 px-3" alt="Bootstrap 5 Logo">
+              <div class="card-body text-center d-flex flex-column">
+                <h5 class="card-title fw-bold">Bootstrap 5</h5>
+                <p class="card-text text-muted">
+                  A front-end framework that accelerates building mobile-first, responsive websites with prebuilt components.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#bootstrapModal">
+                  <i class="bi bi-bootstrap me-1"></i> More Info
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card h-100">
-            <img src="images/css3.webp" class="card-img-top w-50 mx-auto mt-3" alt="CSS Logo">
-            <div class="card-body text-center">
-              <h5 class="card-title fw-bold">CSS3</h5>
-              <p class="card-text text-muted">
-                CSS is used to style web pages by adding colors, fonts, spacing, and responsive layouts.
-              </p>
-              <a href="#" class="btn btn-primary">
-                <i class="bi bi-palette me-1"></i> More Info
-              </a>
-            </div>
-          </div>
-        </div>
+        <p id="noResults" class="text-center text-muted mt-4 d-none">No matching skills found.</p>
+      </section>
+    </main>
 
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card h-100">
-            <img src="images/bootstrap-4.webp" class="card-img-top w-50 mx-auto mt-3" alt="Bootstrap Logo">
-            <div class="card-body text-center">
-              <h5 class="card-title fw-bold">Bootstrap 5</h5>
-              <p class="card-text text-muted">
-                Bootstrap is a front-end framework that makes building mobile-friendly websites fast and easy.
-              </p>
-              <a href="#" class="btn btn-primary">
-                <i class="bi bi-bootstrap me-1"></i> More Info
-              </a>
-            </div>
+    <!-- Skill Detail Modals -->
+    <div class="modal fade" id="htmlModal" tabindex="-1" aria-labelledby="htmlModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="htmlModalLabel"><i class="bi bi-code-slash text-primary me-2"></i>HTML5 Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Experienced in semantic tags (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>), accessible forms, SEO metadata, and multimedia embedding.
           </div>
         </div>
       </div>
     </div>
 
-    <footer id="contact" class="bg-dark text-white text-center py-4 mt-5">
+    <div class="modal fade" id="cssModal" tabindex="-1" aria-labelledby="cssModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="cssModalLabel"><i class="bi bi-palette text-primary me-2"></i>CSS3 Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Skilled in responsive media queries, CSS Flexbox and Grid, custom properties (variables), and hover transitions.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="bootstrapModal" tabindex="-1" aria-labelledby="bootstrapModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="bootstrapModalLabel"><i class="bi bi-bootstrap text-primary me-2"></i>Bootstrap 5 Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Proficient with the 12-column responsive grid system, utility classes, navbars, cards, modals, and Bootstrap Icons.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-white text-center py-4 mt-auto">
       <div class="container">
-        <h5 class="fw-bold">Contact Information</h5>
+        <h5 class="fw-bold mb-3">Contact Information</h5>
         <p class="mb-1">
-          <i class="bi bi-geo-alt me-1"></i> Kohat University of Science &amp; Technology (KUST)
+          <i class="bi bi-geo-alt me-1 text-primary"></i> Kohat University of Science &amp; Technology (KUST)
         </p>
         <p class="mb-3">
-          <i class="bi bi-envelope me-1"></i> example@kust.edu.pk | <i class="bi bi-telephone ms-2 me-1"></i> +92 300 0000000
+          <a href="mailto:example@kust.edu.pk" class="text-white text-decoration-none">
+            <i class="bi bi-envelope me-1 text-primary"></i> example@kust.edu.pk
+          </a>
+          <span class="mx-2 text-secondary">|</span>
+          <a href="tel:+923000000000" class="text-white text-decoration-none">
+            <i class="bi bi-telephone me-1 text-primary"></i> +92 300 0000000
+          </a>
         </p>
 
         <div class="mb-3">
-          <a href="https://facebook.com" class="text-white fs-4 me-3" target="_blank">
+          <a href="https://facebook.com" class="text-white fs-4 me-3" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <i class="bi bi-facebook"></i>
           </a>
-          <a href="https://linkedin.com" class="text-white fs-4 me-3" target="_blank">
+          <a href="https://linkedin.com" class="text-white fs-4 me-3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <i class="bi bi-linkedin"></i>
           </a>
-          <a href="https://instagram.com" class="text-white fs-4 me-3" target="_blank">
+          <a href="https://instagram.com" class="text-white fs-4 me-3" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <i class="bi bi-instagram"></i>
           </a>
-          <a href="https://github.com" class="text-white fs-4" target="_blank">
+          <a href="https://github.com" class="text-white fs-4" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <i class="bi bi-github"></i>
           </a>
         </div>
@@ -143,5 +223,25 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+      // Live filter for skill cards
+      const searchInput = document.getElementById('skillSearch');
+      const skillItems = document.querySelectorAll('.skill-item');
+      const noResults = document.getElementById('noResults');
+
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        skillItems.forEach(item => {
+          const keywords = item.getAttribute('data-skill');
+          const match = keywords.includes(query);
+          item.classList.toggle('d-none', !match);
+          if (match) visibleCount++;
+        });
+
+        noResults.classList.toggle('d-none', visibleCount > 0);
+      });
+    </script>
   </body>
 </html>
