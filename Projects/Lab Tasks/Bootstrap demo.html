@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,26 +9,36 @@
     <style>
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 70px; /* Prevents sticky navbar from covering section titles */
       }
       .skill-card {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
       }
       .skill-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.1) !important;
+        transform: translateY(-6px);
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
       }
       .skill-logo {
-        height: 110px;
+        height: 100px;
         object-fit: contain;
+      }
+      #backToTop {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        display: none;
+        z-index: 1030;
+        width: 44px;
+        height: 44px;
       }
     </style>
   </head>
-  <body class="d-flex flex-column min-vh-100">
+  <body class="d-flex flex-column min-vh-100" data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="80" tabindex="0">
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg bg-primary navbar-dark sticky-top shadow-sm">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg bg-primary navbar-dark sticky-top shadow-sm">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="#">
+        <a class="navbar-brand fw-bold" href="#about">
           <i class="bi bi-laptop me-1"></i> My Website
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,47 +47,61 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">About</a>
+              <a class="nav-link active" href="#about">About</a>
             </li>
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <a class="nav-link dropdown-toggle" href="#skills" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 Skills
               </a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#skills">HTML5</a></li>
-                <li><a class="dropdown-item" href="#skills">CSS3</a></li>
+                <li><a class="dropdown-item" href="#skills" data-filter="html">HTML5</a></li>
+                <li><a class="dropdown-item" href="#skills" data-filter="css">CSS3</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#skills">Bootstrap 5</a></li>
+                <li><a class="dropdown-item" href="#skills" data-filter="bootstrap">Bootstrap 5</a></li>
+                <li><a class="dropdown-item fw-semibold text-primary" href="#skills" data-filter="">Show All</a></li>
               </ul>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#contact">Contact</a>
             </li>
           </ul>
-          <form class="d-flex" role="search" onsubmit="return false;">
-            <input id="skillSearch" class="form-control me-2" type="search" placeholder="Filter skills..." aria-label="Filter skills">
-            <button class="btn btn-light" type="button" id="clearSearch">
-              <i class="bi bi-search"></i>
+
+          <!-- Search & Dark Mode Controls -->
+          <div class="d-flex align-items-center gap-2">
+            <form class="d-flex" role="search" onsubmit="return false;">
+              <div class="input-group">
+                <input id="skillSearch" class="form-control" type="search" placeholder="Filter skills..." aria-label="Filter skills">
+                <button class="btn btn-light" type="button" id="searchActionBtn" aria-label="Search or Clear">
+                  <i class="bi bi-search" id="searchIcon"></i>
+                </button>
+              </div>
+            </form>
+            <button class="btn btn-outline-light" type="button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark/Light Theme">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
             </button>
-          </form>
+          </div>
         </div>
       </div>
     </nav>
 
     <!-- Hero / About Section -->
-    <header id="about" class="bg-light text-center py-5 border-bottom">
-      <div class="container py-3">
-        <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill">Web Development Lab 08</span>
-        <h1 class="display-5 fw-bold text-dark">Welcome to My Portfolio</h1>
-        <p class="fs-5 text-secondary col-lg-8 mx-auto mt-3">
-          A responsive website built using semantic HTML5, Bootstrap 5, and Bootstrap Icons.
+    <header id="about" class="bg-body-tertiary text-center py-5 border-bottom">
+      <div class="container py-4">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-3 px-3 py-2 rounded-pill">
+          <i class="bi bi-mortarboard-fill me-1"></i> Web Development Lab 08
+        </span>
+        <h1 class="display-5 fw-bold">Welcome to My Portfolio</h1>
+        <p class="fs-5 text-body-secondary col-lg-8 mx-auto mt-3">
+          A responsive, accessible web portfolio built with semantic HTML5, Bootstrap 5.3, and Bootstrap Icons.
         </p>
-        <a href="#skills" class="btn btn-primary btn-lg mt-2 shadow-sm">
-          <i class="bi bi-arrow-down-circle me-1"></i> View My Skills
-        </a>
+        <div class="d-flex justify-content-center gap-2 mt-4">
+          <a href="#skills" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-arrow-down-circle me-1"></i> View My Skills
+          </a>
+          <button type="button" class="btn btn-outline-secondary btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+            <i class="bi bi-chat-dots me-1"></i> Get in Touch
+          </button>
+        </div>
       </div>
     </header>
 
@@ -86,17 +110,20 @@
       <section id="skills" class="container my-5">
         <div class="text-center mb-5">
           <h2 class="fw-bold">My Web Skills</h2>
-          <p class="text-muted">Core front-end technologies I use to build modern web interfaces</p>
+          <p class="text-body-secondary">Core front-end technologies I use to build modern web interfaces</p>
         </div>
 
         <div class="row g-4" id="skillsGrid">
           <!-- HTML5 Card -->
           <div class="col-12 col-md-6 col-lg-4 skill-item" data-skill="html html5 markup">
-            <div class="card h-100 border-0 shadow-sm skill-card">
+            <div class="card h-100 border-0 shadow-sm skill-card bg-body-tertiary">
               <img src="images/html-1.webp" class="card-img-top skill-logo mx-auto mt-4 px-3" alt="HTML5 Logo">
               <div class="card-body text-center d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge text-bg-secondary">Structure</span>
+                </div>
                 <h5 class="card-title fw-bold">HTML5</h5>
-                <p class="card-text text-muted">
+                <p class="card-text text-body-secondary">
                   Used to create the semantic structure and accessible content of web pages using modern tags and elements.
                 </p>
                 <button type="button" class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#htmlModal">
@@ -108,11 +135,14 @@
 
           <!-- CSS3 Card -->
           <div class="col-12 col-md-6 col-lg-4 skill-item" data-skill="css css3 styling design">
-            <div class="card h-100 border-0 shadow-sm skill-card">
+            <div class="card h-100 border-0 shadow-sm skill-card bg-body-tertiary">
               <img src="images/css3.webp" class="card-img-top skill-logo mx-auto mt-4 px-3" alt="CSS3 Logo">
               <div class="card-body text-center d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge text-bg-secondary">Styling</span>
+                </div>
                 <h5 class="card-title fw-bold">CSS3</h5>
-                <p class="card-text text-muted">
+                <p class="card-text text-body-secondary">
                   Used to style web pages with custom colors, typography, Flexbox/Grid layouts, and smooth animations.
                 </p>
                 <button type="button" class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#cssModal">
@@ -124,11 +154,14 @@
 
           <!-- Bootstrap 5 Card -->
           <div class="col-12 col-md-6 col-lg-4 skill-item" data-skill="bootstrap bootstrap5 framework responsive">
-            <div class="card h-100 border-0 shadow-sm skill-card">
+            <div class="card h-100 border-0 shadow-sm skill-card bg-body-tertiary">
               <img src="images/bootstrap-4.webp" class="card-img-top skill-logo mx-auto mt-4 px-3" alt="Bootstrap 5 Logo">
               <div class="card-body text-center d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge text-bg-secondary">Framework</span>
+                </div>
                 <h5 class="card-title fw-bold">Bootstrap 5</h5>
-                <p class="card-text text-muted">
+                <p class="card-text text-body-secondary">
                   A front-end framework that accelerates building mobile-first, responsive websites with prebuilt components.
                 </p>
                 <button type="button" class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#bootstrapModal">
@@ -139,7 +172,12 @@
           </div>
         </div>
 
-        <p id="noResults" class="text-center text-muted mt-4 d-none">No matching skills found.</p>
+        <!-- Empty Search State -->
+        <div id="noResults" class="text-center py-5 d-none">
+          <i class="bi bi-search fs-1 text-body-secondary"></i>
+          <p class="text-body-secondary mt-2 mb-3">No matching skills found.</p>
+          <button type="button" class="btn btn-sm btn-primary" id="resetFilterBtn">Reset Filter</button>
+        </div>
       </section>
     </main>
 
@@ -152,7 +190,12 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            Experienced in semantic tags (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>), accessible forms, SEO metadata, and multimedia embedding.
+            <p>Experienced in writing clean, standards-compliant markup:</p>
+            <ul class="mb-0">
+              <li>Semantic layout tags (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>)</li>
+              <li>Accessible forms, ARIA landmarks, and SEO metadata</li>
+              <li>Responsive images and multimedia embedding</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -166,7 +209,12 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            Skilled in responsive media queries, CSS Flexbox and Grid, custom properties (variables), and hover transitions.
+            <p>Skilled in crafting modern, responsive stylesheets:</p>
+            <ul class="mb-0">
+              <li>CSS Flexbox and CSS Grid layouts</li>
+              <li>Mobile-first media queries and custom properties</li>
+              <li>Smooth hover transitions and keyframe animations</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -180,11 +228,68 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            Proficient with the 12-column responsive grid system, utility classes, navbars, cards, modals, and Bootstrap Icons.
+            <p>Proficient with Bootstrap 5.3 ecosystem:</p>
+            <ul class="mb-0">
+              <li>12-column responsive grid and spacing utilities</li>
+              <li>Interactive components (Modals, Navbars, Toasts, ScrollSpy)</li>
+              <li>Native Dark/Light theme customization</li>
+            </ul>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Interactive Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="contactForm" class="needs-validation" novalidate>
+            <div class="modal-header">
+              <h5 class="modal-title fw-bold" id="contactModalLabel"><i class="bi bi-envelope-paper text-primary me-2"></i>Send a Message</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="senderName" class="form-label">Your Name</label>
+                <input type="text" class="form-control" id="senderName" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="mb-3">
+                <label for="senderEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="senderEmail" required>
+                <div class="invalid-feedback">Please provide a valid email address.</div>
+              </div>
+              <div class="mb-3">
+                <label for="senderMessage" class="form-label">Message</label>
+                <textarea class="form-control" id="senderMessage" rows="3" required></textarea>
+                <div class="invalid-feedback">Please write a short message.</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">
+            <i class="bi bi-check-circle-fill me-2"></i> Message sent! Thank you for reaching out.
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button type="button" class="btn btn-primary rounded-circle shadow" id="backToTop" aria-label="Back to top">
+      <i class="bi bi-arrow-up"></i>
+    </button>
 
     <!-- Footer -->
     <footer id="contact" class="bg-dark text-white text-center py-4 mt-auto">
@@ -224,24 +329,105 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script>
-      // Live filter for skill cards
+      // 1. Live Skill Filter & Clear Button
       const searchInput = document.getElementById('skillSearch');
+      const searchActionBtn = document.getElementById('searchActionBtn');
+      const searchIcon = document.getElementById('searchIcon');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
       const skillItems = document.querySelectorAll('.skill-item');
       const noResults = document.getElementById('noResults');
 
-      searchInput.addEventListener('input', () => {
-        const query = searchInput.value.toLowerCase().trim();
+      function filterSkills(query) {
+        const cleanQuery = query.toLowerCase().trim();
         let visibleCount = 0;
 
         skillItems.forEach(item => {
-          const keywords = item.getAttribute('data-skill');
-          const match = keywords.includes(query);
+          const match = item.getAttribute('data-skill').includes(cleanQuery);
           item.classList.toggle('d-none', !match);
           if (match) visibleCount++;
         });
 
         noResults.classList.toggle('d-none', visibleCount > 0);
+        searchIcon.className = cleanQuery ? 'bi bi-x-lg' : 'bi bi-search';
+      }
+
+      searchInput.addEventListener('input', () => filterSkills(searchInput.value));
+
+      searchActionBtn.addEventListener('click', () => {
+        if (searchInput.value) {
+          searchInput.value = '';
+          filterSkills('');
+          searchInput.focus();
+        }
       });
+
+      resetFilterBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterSkills('');
+      });
+
+      // Navbar dropdown items also filter the skills section
+      document.querySelectorAll('.dropdown-item[data-filter]').forEach(link => {
+        link.addEventListener('click', () => {
+          const val = link.getAttribute('data-filter');
+          searchInput.value = val;
+          filterSkills(val);
+        });
+      });
+
+      // 2. Dark / Light Theme Switcher (persists in localStorage)
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const htmlEl = document.documentElement;
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-bs-theme', theme);
+        localStorage.setItem('portfolio-theme', theme);
+        themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+      }
+
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+      setTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const current = htmlEl.getAttribute('data-bs-theme');
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // 3. Auto-collapse mobile navbar on link click
+      const navCollapse = document.getElementById('navbarSupportedContent');
+      document.querySelectorAll('#mainNavbar .nav-link:not(.dropdown-toggle), #mainNavbar .dropdown-item').forEach(link => {
+        link.addEventListener('click', () => {
+          if (navCollapse.classList.contains('show')) {
+            bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+          }
+        });
+      });
+
+      // 4. Contact Form Validation + Toast Feedback
+      const contactForm = document.getElementById('contactForm');
+      const contactModalEl = document.getElementById('contactModal');
+      const liveToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast'));
+
+      contactForm.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!contactForm.checkValidity()) {
+          event.stopPropagation();
+          contactForm.classList.add('was-validated');
+          return;
+        }
+        bootstrap.Modal.getInstance(contactModalEl).hide();
+        contactForm.reset();
+        contactForm.classList.remove('was-validated');
+        liveToast.show();
+      });
+
+      // 5. Back-to-Top Floating Button
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+      });
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     </script>
   </body>
 </html>
