@@ -1,50 +1,51 @@
 # Web Development:
 
-Welcome to the **Web Development** repository! This repository contains a collection of responsive web layouts, coursework assignments, and UI practice labs built using semantic HTML5, CSS3, Flexbox, CSS Grid, and modern front-end techniques.
-
----
+Web development coursework by Talha Ahmad: assignments, lab tasks, quiz exercises and paper practice, built mainly with HTML and CSS.
 
 ## 📌 Table of Contents:
 
-- [Overview](#-overview)
-- [Tech Stack](#-tech-stack)
-- [Projects & Exercises](#-projects--exercises)
+- [Tech Stack](#️-tech-stack)
+- [Repository Structure](#-repository-structure)
+- [Assignments](#-assignments)
+- [Lab Tasks](#-lab-tasks)
+- [Quiz](#-quiz)
+- [Paper Practice](#-paper-practice)
 - [Getting Started](#-getting-started)
 - [Author](#-author)
 
----
-
-## 🌐 Overview:
-
-This repository demonstrates practical implementations of modern front-end concepts:
-- **Semantic HTML5** document structures and web accessibility fundamentals.
-- **CSS3 Layouts** utilizing Flexbox and CSS Grid for fluid element alignment.
-- **Responsive Web Design** using CSS media queries across desktop, tablet, and mobile viewports.
-- **UI Components** including interactive navigation bars, dropdown menus, hero sections, project grids, and footers.
-
----
-
 ## 🛠️ Tech Stack:
 
-* **Markup & Styling:** HTML5, CSS3 (Flexbox, Grid, Animations, Custom Properties)
-* **Design Approach:** Responsive & Mobile-First Web Design
-* **Version Control:** Git & GitHub
+- **HTML5:** forms, tables, lists, media and page structure
+- **CSS3:** selectors, combinators, Box Model, Flexbox, Grid, transitions and media queries
+- **Bootstrap 5.3 and Bootstrap Icons:** used in the Bootstrap demo
+- **JavaScript:** skill filtering, theme switching and form validation in the Bootstrap demo
 
----
+## 📂 Repository Structure:
 
-## 📂 Projects & Exercises:
-
-| Folder / Project | Description | Key Topics |
-| :--- | :--- | :--- |
-| **Portfolio Website** | Multi-section single-page personal portfolio layout | Flexbox, CSS Grid, Media Queries |
-| **Navigation & UI Labs** | Responsive headers, dropdown menus, and component styling | CSS Positioning, Hover States, Transitions |
-| **Practice Assignments** | Structured layout challenges and foundational coursework | Pure HTML5 & CSS3 |
-
----
+```text
+web-development/
+├── Projects/
+│   ├── Assignment/
+│   │   ├── Assignment 1/
+│   │   └── Assignment 2/
+│   ├── Lab Tasks/
+│   ├── Paper Practice/
+│   ├── Quiz/
+│   └── index.html        # blank starter page
+└── README.md
+```
 
 ## 🚀 Getting Started:
 
-### 1. Clone the Repository:
 ```bash
 git clone https://github.com/Professorlegit-66/web-development.git
 cd web-development
+```
+
+Open any `.html` file in a browser. No build step is needed. The Bootstrap demo needs an internet connection to load Bootstrap from a CDN.
+
+## 👤 Author:
+
+**Talha Ahmad**, BS Software Engineering student at Kohat University of Science & Technology
+
+[GitHub](https://github.com/Professorlegit-66) · [LinkedIn](https://linkedin.com/in/talha-ahmad-a018203b7)
